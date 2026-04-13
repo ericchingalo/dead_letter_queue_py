@@ -2,6 +2,13 @@ import aio_pika
 import os
 from dotenv import load_dotenv
 
+from app.core.constants import (dlx_name,
+                                dlq_routing_key,
+                                dlq_name,
+                                main_exchange_name,
+                                main_queue_name,
+                                main_routing_key)
+
 load_dotenv()
 url = os.getenv("RABBITMQ_URL")
 
@@ -10,10 +17,6 @@ async def setup():
     connection = await aio_pika.connect(url)
     channel = await connection.channel()
 
-    # dlx
-    dlx_name = "DLX_EXCHANGE"
-    dlq_name = "DLQ_QUEUE"
-    dlq_routing_key = "DLQ_ROUTING_KEY"
     dlx = await channel.declare_exchange(dlx_name)
     dlq = await channel.declare_queue(dlq_name)
 
@@ -21,9 +24,6 @@ async def setup():
     await dlq.bind(dlx, dlq_routing_key)
 
     # main queue
-    main_exchange_name = "MAIN_EXCHANGE"
-    main_queue_name = "MAIN_QUEUE"
-    main_routing_key = "MAIN_ROUTING_KEY"
     main_exchange = await channel.declare_exchange(main_exchange_name)
     main_queue = await channel.declare_queue(
         main_queue_name,
