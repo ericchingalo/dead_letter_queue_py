@@ -11,10 +11,14 @@ class RabbitMQ:
         self.connection = None
         self.channel = None
 
+    async def close(self):
+        if self.connection:
+            await self.connection.close()
+
     async def connect(self):
         try:
             self.connection = await aio_pika.connect_robust(url=url)
-            self.channel = self.connection.channel()
+            self.channel = await self.connection.channel()
             print('Connected Successfully to RabbitMQ ✅')
 
         except Exception as e:
