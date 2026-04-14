@@ -21,4 +21,4 @@ class RabbitMQ:
             print(f"Failed to connect to RabbitMQ: {e}")
             raise e
 
-rabbitMQ = RabbitMQ()
+rabbitmq = RabbitMQ()
